@@ -1,0 +1,2 @@
+"""EmailSkill application package."""
+

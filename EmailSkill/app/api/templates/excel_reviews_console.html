@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>邮件流程看板</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --panel: rgba(255,255,255,0.92);
+      --panel-strong: #fffaf2;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --line: #d7c8b5;
+      --accent: #b45309;
+      --accent-2: #0f766e;
+      --danger: #b42318;
+      --shadow: 0 18px 45px rgba(49, 39, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(180,83,9,0.12), transparent 30%),
+        radial-gradient(circle at right 20%, rgba(15,118,110,0.10), transparent 28%),
+        linear-gradient(180deg, #f7f2ea 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .hero-card, .panel {
+      background: var(--panel);
+      border: 1px solid rgba(215,200,181,0.9);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .hero-card {
+      padding: 22px 24px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fffdfa;
+      color: var(--text);
+    }
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #c2410c, var(--accent));
+      font-weight: 600;
+    }
+    button.secondary {
+      background: linear-gradient(135deg, #115e59, var(--accent-2));
+    }
+    button.ghost {
+      background: #f7ede0;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    button.danger {
+      background: linear-gradient(135deg, #c2410c, var(--danger));
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,250,242,0.95), rgba(245,235,220,0.88));
+      border: 1px solid rgba(215,200,181,0.9);
+    }
+    .stat .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .stat .value {
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .workflow {
+      margin-bottom: 18px;
+    }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .workflow .stats {
+      grid-template-columns: 1fr;
+    }
+    .workflow-reasons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .reason-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid rgba(215,200,181,0.9);
+      border-radius: 12px;
+      background: #fffdf9;
+    }
+    .reason-row .count {
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .todo-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .section-block {
+      margin-top: 16px;
+    }
+    .todo-item {
+      padding: 12px 14px;
+      border: 1px solid rgba(215,200,181,0.9);
+      border-radius: 12px;
+      background: #fffdf9;
+    }
+    .panel {
+      overflow: hidden;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(215,200,181,0.7);
+      background: rgba(255, 250, 242, 0.75);
+    }
+    .panel-body {
+      padding: 18px 20px;
+    }
+    .review-meta {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #f7ede0;
+      border: 1px solid rgba(215,200,181,0.85);
+    }
+    .pill.success { background: rgba(15,118,110,0.12); }
+    .pill.warn { background: rgba(180,83,9,0.12); }
+    .suggestion-title {
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .reason {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .empty {
+      padding: 30px 14px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .mono {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+    }
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15,118,110,0.12);
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status.manual_review {
+      background: rgba(180,83,9,0.12);
+      color: var(--accent);
+    }
+    .status.success {
+      background: rgba(15,118,110,0.12);
+      color: var(--accent-2);
+    }
+    .status.error {
+      background: rgba(180,35,24,0.12);
+      color: var(--danger);
+    }
+    @media (max-width: 1080px) {
+      .hero, .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>邮件流程看板</h1>
+        <p class="sub">只展示引物订单处理流程的状态概览、引探待处理原因、MES已确定客户订单，以及待客户确认的数量。</p>
+        <div class="toolbar">
+          <input id="outputDir" type="text" placeholder="output_dir" />
+          <button id="reloadBtn">刷新列表</button>
+          <button id="openStatusBtn" class="ghost">刷新状态</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="stats">
+          <div class="stat">
+            <div class="label">引物订单总数</div>
+            <div class="value" id="heroPrimerOrderTotal">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">MES已确定</div>
+            <div class="value" id="heroConfirmedTotal">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">待客户确认</div>
+            <div class="value" id="heroWaitingTotal">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="workflow panel">
+      <div class="panel-head">
+        <strong>邮件流程概览</strong>
+        <span id="workflowStatus" class="status">idle</span>
+      </div>
+      <div class="panel-body">
+        <div class="workflow-grid">
+          <div class="stats">
+            <div class="stat">
+              <div class="label">流程邮件总数</div>
+              <div class="value" id="workflowEmailTotal">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">已处理邮件</div>
+              <div class="value" id="workflowProcessedTotal">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">移入待办</div>
+              <div class="value" id="workflowTodoTotal">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">引物订单总数</div>
+              <div class="value" id="workflowPrimerOrderTotal">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">MES已确定</div>
+              <div class="value" id="workflowOrderedTotal">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">待客户确认</div>
+              <div class="value" id="workflowWaitingConfirmTotal">0</div>
+            </div>
+          </div>
+          <div>
+            <strong>引探待处理原因分类</strong>
+            <div id="todoReasons" class="workflow-reasons" style="margin-top:12px;"></div>
+            <div id="recentTodos" class="todo-list"></div>
+            <div class="section-block">
+              <strong>MES已确定客户订单</strong>
+              <div id="orderedOrders" class="todo-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const state = {
+      outputDir: __OUTPUT_DIR_JSON__,
+      workflow: null,
+    };
+
+    const els = {
+      outputDir: document.getElementById("outputDir"),
+      reloadBtn: document.getElementById("reloadBtn"),
+      openStatusBtn: document.getElementById("openStatusBtn"),
+      heroPrimerOrderTotal: document.getElementById("heroPrimerOrderTotal"),
+      heroConfirmedTotal: document.getElementById("heroConfirmedTotal"),
+      heroWaitingTotal: document.getElementById("heroWaitingTotal"),
+      workflowStatus: document.getElementById("workflowStatus"),
+      workflowEmailTotal: document.getElementById("workflowEmailTotal"),
+      workflowProcessedTotal: document.getElementById("workflowProcessedTotal"),
+      workflowTodoTotal: document.getElementById("workflowTodoTotal"),
+      workflowPrimerOrderTotal: document.getElementById("workflowPrimerOrderTotal"),
+      workflowOrderedTotal: document.getElementById("workflowOrderedTotal"),
+      workflowWaitingConfirmTotal: document.getElementById("workflowWaitingConfirmTotal"),
+      todoReasons: document.getElementById("todoReasons"),
+      recentTodos: document.getElementById("recentTodos"),
+      orderedOrders: document.getElementById("orderedOrders"),
+    };
+
+    els.outputDir.value = state.outputDir;
+
+    function setBadge(target, value, tone) {
+      target.textContent = value;
+      target.className = `status ${tone || ""}`.trim();
+    }
+
+    function fmtStatus(value) {
+      return value || "unknown";
+    }
+
+    function fmtCompactDate(value) {
+      if (!value) return "-";
+      const date = new Date(String(value).replace(" ", "T"));
+      if (Number.isNaN(date.getTime())) return String(value);
+      return date.toLocaleString("zh-CN");
+    }
+
+    function fmtDate(value) {
+      if (!value) return "-";
+      const date = new Date(value * 1000);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return date.toLocaleString("zh-CN");
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderWorkflowStatus(data) {
+      const workflow = data.workflow || {};
+      const subjectGroups = workflow.primer_processing_by_subject || [];
+      const recentTodos = workflow.recent_primer_processing_emails || [];
+      const orderedOrders = (workflow.ordered_orders || {}).recent || [];
+      els.heroPrimerOrderTotal.textContent = workflow.primer_order_total ?? 0;
+      els.heroConfirmedTotal.textContent = workflow.confirmed_order_total ?? 0;
+      els.heroWaitingTotal.textContent = workflow.waiting_confirmation_total ?? 0;
+      els.workflowEmailTotal.textContent = workflow.total_emails ?? 0;
+      els.workflowProcessedTotal.textContent = workflow.processed_emails ?? 0;
+      els.workflowTodoTotal.textContent = workflow.todo_emails ?? 0;
+      els.workflowPrimerOrderTotal.textContent = workflow.primer_order_total ?? 0;
+      els.workflowOrderedTotal.textContent = (workflow.ordered_orders || {}).total ?? 0;
+      els.workflowWaitingConfirmTotal.textContent = workflow.waiting_confirmation_total ?? 0;
+      els.todoReasons.innerHTML = subjectGroups.length
+        ? subjectGroups.map((item) => `
+            <div class="reason-row">
+              <div>
+                <div>${escapeHtml(item.subject || "无主题")}</div>
+                <div class="reason">${
+                  (item.reasons || []).length
+                    ? escapeHtml((item.reasons || []).map((reason) => `${reason.reason} × ${reason.count}`).join("；"))
+                    : "未记录原因"
+                }</div>
+              </div>
+              <div class="count">${item.count || 0}</div>
+            </div>
+          `).join("")
+        : '<div class="empty">当前没有进入引探待处理的邮件记录</div>';
+      els.recentTodos.innerHTML = recentTodos.length
+        ? recentTodos.map((item) => `
+            <div class="todo-item">
+              <div class="suggestion-title">${escapeHtml(item.subject || "无主题")}</div>
+              <div class="reason">${escapeHtml(item.reason || "未记录原因")}</div>
+              <div class="review-meta">
+                <span>${escapeHtml(item.from_email || "-")}</span>
+                <span>${escapeHtml(item.related_order_no || "")}</span>
+                <span>${escapeHtml(fmtCompactDate(item.moved_at))}</span>
+              </div>
+            </div>
+          `).join("")
+        : "";
+      els.orderedOrders.innerHTML = orderedOrders.length
+        ? orderedOrders.map((item) => `
+            <div class="todo-item">
+              <div class="suggestion-title">${escapeHtml(item.order_no || "无订单号")}</div>
+              <div class="reason">${escapeHtml(item.customer_name || item.customer_unit || "客户名称未知")} · ¥${escapeHtml(item.price || "0.00")}</div>
+              <div class="review-meta">
+                <span>${escapeHtml(item.customer_unit || "-")}</span>
+                <span>${escapeHtml(item.status || "-")}</span>
+                <span>${escapeHtml(fmtCompactDate(item.updated_at))}</span>
+              </div>
+            </div>
+          `).join("")
+        : '<div class="empty">当前没有 MES 已确定订单记录</div>';
+    }
+
+    async function fetchJson(url, options) {
+      const response = await fetch(url, options);
+      const data = await response.json().catch(() => ({ detail: "响应不是合法 JSON" }));
+      if (!response.ok) {
+        throw new Error(data.detail || `HTTP ${response.status}`);
+      }
+      return data;
+    }
+
+    async function loadWorkflowStatus() {
+      setBadge(els.workflowStatus, "loading");
+      try {
+        const data = await fetchJson("/email-orders/status");
+        state.workflow = data.workflow || null;
+        renderWorkflowStatus(data);
+        setBadge(els.workflowStatus, "loaded", "success");
+      } catch (error) {
+        els.todoReasons.innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`;
+        els.recentTodos.innerHTML = "";
+        setBadge(els.workflowStatus, "error", "error");
+      }
+    }
+
+    els.reloadBtn.addEventListener("click", () => {
+      loadWorkflowStatus();
+    });
+    els.openStatusBtn.addEventListener("click", () => {
+      loadWorkflowStatus();
+    });
+
+    loadWorkflowStatus();
+  </script>
+</body>
+</html>

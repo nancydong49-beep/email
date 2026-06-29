@@ -1,0 +1,19 @@
+[Unit]
+Description=EmailSkill Email Order Daemon
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/data/nancy_dong/diffAPP/EmailSkill
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/data/nancy_dong/diffAPP/EmailSkill/data/runtime/email_order_daemon.env
+ExecStart=/usr/bin/env bash /home/data/nancy_dong/diffAPP/EmailSkill/scripts/run_email_order_flow.sh run
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+StandardOutput=append:/home/data/nancy_dong/diffAPP/EmailSkill/data/runtime/email_order_daemon.log
+StandardError=append:/home/data/nancy_dong/diffAPP/EmailSkill/data/runtime/email_order_daemon.log
+
+[Install]
+WantedBy=default.target

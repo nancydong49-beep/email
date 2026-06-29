@@ -1,0 +1,7 @@
+[Unit]
+Description=Rotate EmailSkill daemon log file
+
+[Service]
+Type=oneshot
+EnvironmentFile=/home/data/nancy_dong/diffAPP/EmailSkill/data/runtime/email_order_daemon.env
+ExecStart=/usr/bin/env bash /home/data/nancy_dong/diffAPP/EmailSkill/scripts/rotate_email_order_logs.sh

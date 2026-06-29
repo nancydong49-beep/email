@@ -1,0 +1,61 @@
+# Local assistant/workspace metadata
+.agents/
+.codex/
+.trellis/
+.codex.bak
+
+# Python/cache artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and local env
+.env
+.env.*
+*.env
+*.local
+*.secret
+*.secrets
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_ed25519
+credentials.json
+token.json
+
+# Virtual environments
+.venv/
+LLM/.venv*/
+
+# Large runtime/model artifacts
+LLM/models/
+LLM/logs/
+LLM/run/*.log
+LLM/run/*.pid
+LLM/.env
+
+# Local runtime/output data
+EmailSkill/data/logs/*
+EmailSkill/data/output/*
+EmailSkill/data/runtime/*
+EmailSkill/data/test_runs/*
+!EmailSkill/data/logs/.gitkeep
+!EmailSkill/data/output/.gitkeep
+!EmailSkill/data/runtime/.gitkeep
+!EmailSkill/data/test_runs/.gitkeep
+
+# Keep rag directory layout only; do not upload business files
+EmailSkill/data/rag/*
+!EmailSkill/data/rag/.gitkeep
+
+# Test fixture runtime artifacts (may contain private email/order content)
+EmailSkill/tests/fixtures/ddpcr_reply_flow/runtime/*.json
+EmailSkill/tests/fixtures/ddpcr_reply_flow/sent_reply.eml
+
+# OS/editor noise
+.DS_Store
+.vscode/

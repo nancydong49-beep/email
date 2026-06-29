@@ -1,0 +1,21 @@
+# Runtime state and local configuration
+data/runtime/*
+!data/runtime/.gitkeep
+
+# Local inputs/outputs/logs should not be committed by default
+data/input/*
+!data/input/.gitkeep
+!data/input/sample/
+!data/input/sample/**
+
+data/output/*
+!data/output/.gitkeep
+
+data/logs/*
+!data/logs/.gitkeep
+
+# Manual test runs and local benchmark artifacts
+data/test_runs/*
+!data/test_runs/.gitkeep
+
+# Keep RAG knowledge under version control; do not ignore data/rag/*

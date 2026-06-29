@@ -1,0 +1,84 @@
+{
+  "service_result": {
+    "status": "ok",
+    "processed_new_orders": 1,
+    "confirmed_orders": 0
+  },
+  "logs": [
+    "匹配邮件: ddPCR甲基化率检测2.0 报价咨询 | 发件人: 肖老师 <m19852329106@163.com>",
+    "MES导入完成，识别订单号: QTEST20260407001",
+    "导出中文版报价单: tests/fixtures/ddpcr_reply_flow/exports/YWTEST20260407001_报价单.xlsx",
+    "报价总金额: 580.00",
+    "客户意图识别结果: label=unclear confidence=0.30 source=fallback action=reply_inquiry_default reason=LLM未给出明确结果",
+    "回复邮件已发送给: m19852329106@163.com",
+    "订单[QTEST20260407001]状态=待确定，后续邮件将直接按订单表追踪",
+    "该邮件处理完成: ddPCR甲基化率检测2.0 报价咨询",
+    "Skill 执行完成",
+    "本轮处理新订单邮件数: 1"
+  ],
+  "captured": {
+    "smtp_login": {
+      "user": "oligo@dynegene.com",
+      "password": "fake-password",
+      "host": "smtp.qiye.aliyun.com",
+      "port": 465
+    },
+    "seen_calls": [
+      {
+        "email_addr": "oligo@dynegene.com",
+        "email_password": "fake-password",
+        "imap_host": "imap.qiye.aliyun.com",
+        "imap_port": 993,
+        "folder": "INBOX",
+        "msg_uid": "999",
+        "message_id": "<test-ddpcr-20260407@example.com>"
+      }
+    ],
+    "todo_calls": [],
+    "messages": [
+      {
+        "to": "m19852329106@163.com",
+        "subject": "QTEST20260407001+东华大学-东华大学肖君华课题组老师引物合成订单-2026.04.07",
+        "in_reply_to": "<test-ddpcr-20260407@example.com>",
+        "references": "<test-ddpcr-20260407@example.com>",
+        "plain_body": "尊敬的老师：\n您好！\n您需要合成的目的引物属于常规序列，具体的报价及周期见下表：\n如需合成，请回复邮件“确认下单”，收到您的确认邮件后我将第一时间为您安排订单。\n订单号:QTEST20260407001\n该订单总价为：¥580.00（本单将为您免费附送MSTP报告)\n订单全部完成预计4个自然日，预计4月11日内安排发出。\n\n------------------------------------------------------------\n\n发件人：肖老师 <m19852329106@163.com>\n发送时间：2026年4月7日 16:55\n收件人：oligo@dynegene.com\n主 题：ddPCR甲基化率检测2.0 报价咨询\n\n老师您好，附件是订单文件，请先报价，我确认后再安排下单。\n",
+        "html_body": "<html><body><p>尊敬的老师：<br>您好！<br>您需要合成的目的引物属于常规序列，具体的报价及周期见下表：<br>如需合成，请回复邮件“确认下单”，收到您的确认邮件后我将第一时间为您安排订单。<br>订单号:QTEST20260407001<br>该订单总价为：<span style=\"background-color: yellow;\">¥580.00</span>（本单将为您免费附送MSTP报告)<br>订单全部完成预计4个自然日，预计4月11日内安排发出。<br><br></p><div style=\"margin-top:24px;\"><div style=\"margin:12px 0 18px 0;color:#333;\">------------------------------------------------------------</div><div style=\"color:#222;line-height:1.9;\"><div>发件人：肖老师 &lt;m19852329106@163.com&gt;</div><div>发送时间：2026年4月7日 16:55</div><div>收件人：oligo@dynegene.com</div><div>主 题：ddPCR甲基化率检测2.0 报价咨询</div></div><div style=\"margin-top:20px;line-height:1.9;white-space:normal;\">老师您好，附件是订单文件，请先报价，我确认后再安排下单。</div></div></body></html>\n",
+        "attachments": [],
+        "raw_path": "tests/fixtures/ddpcr_reply_flow/sent_reply.eml"
+      }
+    ]
+  },
+  "emails_rows": [
+    {
+      "message_id": "<test-ddpcr-20260407@example.com>",
+      "from_email": "m19852329106@163.com",
+      "subject": "ddPCR甲基化率检测2.0 报价咨询",
+      "body_content": "老师您好，附件是订单文件，请先报价，我确认后再安排下单。",
+      "quoted_history": "",
+      "attachments": [
+        "tests/fixtures/ddpcr_reply_flow/input/ddPCR甲基化率检测2.0.xlsx"
+      ],
+      "cc": [],
+      "in_reply_to": "",
+      "references": "",
+      "related_order_no": "QTEST20260407001",
+      "is_processed": true,
+      "updated_at": "2026-04-07 16:56:38"
+    }
+  ],
+  "orders_rows": [
+    {
+      "order_no": "QTEST20260407001",
+      "price": "580.00",
+      "customer_email": "m19852329106@163.com",
+      "source_message_id": "<test-ddpcr-20260407@example.com>",
+      "status": "待确定",
+      "created_at": "2026-04-07 16:56:38",
+      "updated_at": "2026-04-07 16:56:38"
+    }
+  ],
+  "exports": [
+    "exports/YWTEST20260407001_报价单.xlsx",
+    "exports/YWTEST20260407001_报价单_原始文件.xlsx"
+  ]
+}
